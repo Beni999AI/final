@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Dashboard
+{% endblock %}
+
+{% block main %}
+    <div class="mb-3">
+        <h1 class="text-center" font="bold">Welcome {{ Username }} to your dashboard</h1>
+    </div>
+    <p class="text-center">Here you can manage your account and view your products with their quantities.</p>
+    <thead>
+        <tr>
+            <th>Product Name</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Price of products combined</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for line in table_data %}
+        <tr>
+            <td>{{ line["product_names"] }}</td>
+            <td>{{ line["quantity"] }}</td>
+            <td>{{ line["price_of_product"] }}</td>
+            <td>{{ line["combined_cost"] }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+{% endblock %}
